@@ -1,0 +1,913 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-[#e4e4e7] font-inter antialiased selection:bg-cyan-500/30 selection:text-cyan-200;
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.08) 0%, transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  @apply bg-black/40 backdrop-blur-2xl border border-white/10 shadow-2xl;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.05] hover:bg-white/[0.08] transition-all duration-500 relative overflow-hidden;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent);
+  transition: 0.6s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+.glass-card:hover {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Production-Ready Utilities */
+.panel-modern {
+  @apply glass-panel rounded-2xl;
+}
+
+.input-modern {
+  @apply bg-zinc-950/50 backdrop-blur-md border border-white/10 text-white placeholder-zinc-600 focus:border-cyan-500/80 focus:bg-zinc-900/80 focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300 rounded-xl px-4 py-3.5 text-sm w-full outline-none hover:border-white/20;
+}
+
+.btn-primary {
+  @apply relative font-semibold px-8 py-3 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] metallic-btn;
+  color: #fff;
+}
+
+.btn-secondary {
+  @apply relative font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] metallic-btn;
+  color: #fff;
+}
+
+/* Gradients */
+.text-gradient-minimal {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-200 via-blue-400 to-indigo-400 animate-pulse-slow font-extrabold;
+}
+
+.text-gradient-gold {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500;
+}
+
+/* Component Overrides */
+.card-hover-effect {
+  @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl;
+}
+
+.heading-hero {
+  @apply font-inter font-extrabold tracking-tight text-white drop-shadow-lg;
+  letter-spacing: -0.03em;
+}
+
+/* Keyframes */
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+
+  20% {
+    left: 100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes pulseSlow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility Animations */
+/* Existing Animations */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4s ease-in-out infinite;
+}
+
+/* Premium Neural Animations */
+@keyframes orb-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes liquid-spin {
+  0% {
+    transform: rotate(0deg);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+
+  33% {
+    border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+  }
+
+  66% {
+    border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+  }
+
+  100% {
+    transform: rotate(360deg);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+}
+
+.animate-liquid-spin {
+  animation: liquid-spin 8s linear infinite;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.animate-dash {
+  stroke-dasharray: 10;
+  animation: dash 10s linear infinite;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ============================================
+   PREMIUM MICRO-INTERACTIONS
+   ============================================ */
+
+/* 16. Custom Cursor (Physics Based) */
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  /* Centering the dot on the coordinate */
+  margin-left: -4px;
+  margin-top: -4px;
+}
+
+.custom-cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  /* Centering the ring on the coordinate */
+  margin-left: -20px;
+  margin-top: -20px;
+
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+
+.custom-cursor-ring.hovering {
+  border-color: rgba(34, 211, 238, 1);
+  /* Cyan glow on hover */
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+}
+
+/* Hide default cursor */
+body.custom-cursor-enabled,
+body.custom-cursor-enabled * {
+  cursor: none !important;
+}
+
+
+/* 17. Hover Glow Aura */
+.hover-glow {
+  position: relative;
+}
+
+.hover-glow::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(192, 132, 252, 0.3));
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.hover-glow:hover::before {
+  opacity: 1;
+}
+
+/* 10. Elastic Input Fields */
+.elastic-input {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.elastic-input:focus {
+  transform: scaleX(1.02) scaleY(1.05);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2), 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 18. Text Reveal on Hover */
+.text-reveal {
+  max-height: 2.5em;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.text-reveal:hover,
+.group:hover .text-reveal {
+  max-height: 200px;
+}
+
+/* 19. Skeleton Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.03) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+.skeleton-card {
+  @apply skeleton rounded-xl;
+  aspect-ratio: 1 / 1;
+}
+
+/* 23. Breathing UI */
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* 12. Confetti Burst Keyframes */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: confetti-fall 1s ease-out forwards;
+}
+
+/* 9. Magnetic Button Base */
+.magnetic-btn {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 13. Parallax Scroll - utility class */
+.parallax-slow {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Slow Spin Animations for Loader */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 15s linear infinite;
+}
+
+/* Preserve 3D for TiltCard */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Slide In Up Animation */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================
+   ADVANCED UI POLISH - PART 2
+   ============================================ */
+
+/* 25. Glass Card Borders */
+.glass-border {
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.glass-border:hover {
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* 27. Ripple Click Effect */
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 32. Scroll-Triggered Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for grid items */
+.scroll-reveal:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.scroll-reveal:nth-child(2) {
+  transition-delay: 50ms;
+}
+
+.scroll-reveal:nth-child(3) {
+  transition-delay: 100ms;
+}
+
+.scroll-reveal:nth-child(4) {
+  transition-delay: 150ms;
+}
+
+.scroll-reveal:nth-child(5) {
+  transition-delay: 200ms;
+}
+
+.scroll-reveal:nth-child(6) {
+  transition-delay: 250ms;
+}
+
+.scroll-reveal:nth-child(7) {
+  transition-delay: 300ms;
+}
+
+.scroll-reveal:nth-child(8) {
+  transition-delay: 350ms;
+}
+
+/* Web Summaries Specific Styles */
+.summary-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.5);
+  z-index: 9999;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.1s linear;
+}
+
+/* Custom Scrollbar for Summary Modal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Create Post Redesign Classes */
+.glass-drawer {
+  @apply fixed top-0 bottom-0 w-80 bg-black/40 backdrop-blur-2xl border-white/10 shadow-2xl z-40 transition-transform duration-500;
+}
+
+.glass-drawer-right {
+  right: 0;
+  transform: translateX(100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-drawer-right.open {
+  transform: translateX(0);
+}
+
+.glass-drawer-left {
+  left: 0;
+  transform: translateX(-100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-drawer-left.open {
+  transform: translateX(0);
+}
+
+.hero-prompt-input {
+  @apply w-full bg-transparent border-none outline-none text-white text-3xl sm:text-5xl lg:text-5xl font-extralight tracking-tight placeholder-white/20 resize-none overflow-hidden leading-tight transition-all duration-500;
+}
+
+.hero-prompt-input:focus {
+  @apply text-cyan-50;
+}
+
+.focus-glow {
+  box-shadow: 0 0 80px rgba(34, 211, 238, 0.15);
+}
+
+.hero-prompt-container {
+  @apply relative w-full max-w-4xl mx-auto rounded-3xl border border-white/5 bg-black/30 backdrop-blur-3xl transition-all duration-700;
+}
+
+.hero-prompt-container:focus-within {
+  @apply border-white/20 bg-white/5 focus-glow transform scale-[1.02];
+}
+
+.cinematic-backdrop {
+  @apply fixed inset-0 bg-black/90 backdrop-blur-xl z-30 transition-all duration-700 pointer-events-none opacity-0;
+}
+
+.cinematic-backdrop.active {
+  @apply opacity-100 pointer-events-auto;
+}
+
+.theater-lighting {
+  @apply absolute inset-[-100px] bg-gradient-to-t from-cyan-500/20 via-black/0 to-transparent pointer-events-none opacity-0 transition-opacity duration-1000 mix-blend-screen;
+}
+
+.theater-mode .theater-lighting {
+  @apply opacity-100;
+}
+
+.orb-loader {
+  @apply relative w-32 h-32 rounded-full border border-white/10 flex items-center justify-center;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+}
+
+.orb-loader::before {
+  content: '';
+  @apply absolute inset-2 rounded-full border border-indigo-500/50 animate-spin-slow;
+}
+
+.orb-loader::after {
+  content: '';
+  @apply absolute inset-4 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 animate-orb-pulse backdrop-blur-md;
+}
+
+/* Prompt Bar Animation */
+.prompt-bar-float {
+  animation: promptFloat 8s ease-in-out infinite;
+}
+
+@keyframes promptFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(34, 211, 238, 0.1);
+  }
+}
+
+/* Result Card Cinematic Reveal */
+.cinematic-reveal {
+  animation: cinematicReveal 1.2s forwards;
+}
+
+@keyframes cinematicReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(40px);
+    filter: blur(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ============================================
+   LIQUID METAL BUTTON
+   ============================================ */
+
+.liquid-metal-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 48px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.liquid-metal-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 0 25px rgba(34, 211, 238, 0.25),
+    0 0 50px rgba(99, 102, 241, 0.15),
+    0 8px 30px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.liquid-metal-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.liquid-metal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Shader background fills the entire button */
+.liquid-metal-shader {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.liquid-metal-shader canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: inherit;
+}
+
+/* Animated conic gradient border */
+.liquid-metal-border {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from 180deg, #22d3ee, #6366f1, #a855f7, #f472b6, #22d3ee);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.4;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.liquid-metal-btn:hover .liquid-metal-border {
+  opacity: 1;
+}
+
+/* Content sits on top with subtle backdrop for readability */
+.liquid-metal-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  padding: 0 8px;
+  background: #000;
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+/* ============================================
+   GLOBAL METALLIC BORDER — Applied to ALL buttons
+   ============================================ */
+
+@keyframes rotateBorder {
+  0% {
+    --border-angle: 0deg;
+  }
+
+  100% {
+    --border-angle: 360deg;
+  }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.metallic-btn {
+  position: relative;
+  isolation: isolate;
+  background: #000;
+  border: none;
+  animation: rotateBorder 4s linear infinite;
+}
+
+.metallic-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--border-angle),
+      #22d3ee,
+      #6366f1,
+      #a855f7,
+      #f472b6,
+      #22d3ee);
+  z-index: -1;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.metallic-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: inherit;
+  background: #060608;
+  z-index: -1;
+}
+
+.metallic-btn:hover::before {
+  opacity: 1;
+}
+
+.metallic-btn:disabled::before {
+  opacity: 0.2;
+}
